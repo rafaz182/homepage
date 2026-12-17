@@ -1,8 +1,8 @@
 {
   "$schema": "https://rafaz.dev/open-cv/schema.json",
   "meta": {
-    "version": "1.3.0",
-    "updatedAt": "2026-07-30",
+    "version": "1.4.0",
+    "updatedAt": "2026-12-01",
     "locale": "pt-BR",
     "source": "https://rafaz.dev/open-cv.json"
   },
@@ -110,7 +110,7 @@
         "Atuei como desenvolvedor focal de segurança em parceria com o Red Team, analisando resultados de testes e aplicando correções como bloqueio de capturas de tela em fluxos sensíveis, criptografia de dados persistidos e reforço das camadas de comunicação entre o aplicativo e o backend.",
         "Desenvolvi jornadas de transações, investimentos offshore, câmbio e autenticação, convertendo especificações de UX em telas Android, navegação, integração com modelos e rotas de backend, testes unitários e testes instrumentados.",
         "Projetei e implementei uma stack de WebSocket sobre OkHttp para um protocolo proprietário. Em conjunto com a área de Renda Variável, mapeei o fluxo de comunicação e viabilizei a listagem e atualização de ações em tempo real no aplicativo.",
-        "Evoluí a stack de login e sessão, incluindo configurações client-side e fluxos de compartilhamento de tokens entre aplicativos do ecossistema BTG por meio de mecanismos nativos do Android, como BroadcastReceiver e ContentProvider.",
+        "Evoluí a stack compartilhada de login e sessão, incluindo configurações client-side e fluxos de compartilhamento de tokens entre aplicativos do ecossistema BTG por meio de mecanismos nativos do Android, como BroadcastReceiver e ContentProvider.",
         "Criei uma ferramenta interna de diagnóstico acessada por uma floating bubble, com uma central de configurações baseada em reflection. A solução permitia inspecionar requisições REST — status, payloads e headers — testar notificações e deep links e alternar configurações de white-label em runtime.",
         "Mantive a camada de plataforma exclusiva do Android, conduzindo atualizações de SDKs nativos, Android Gradle Plugin, Gradle e Kotlin, além de corrigir incompatibilidades, falhas de build e gargalos que afetavam o ciclo de desenvolvimento da equipe.",
         "Apoiei iniciativas de evolução técnica fora do fluxo principal do produto, incluindo automação de testes mobile com Appium e criação e compartilhamento de SDKs reutilizáveis com outras equipes mobile do banco."
@@ -147,10 +147,16 @@
       "location": "São Paulo, BR",
       "workMode": "onsite",
       "highlights": [
-        "Defini e evoluí a arquitetura do aplicativo BTG Investimentos com base nas recomendações da plataforma Android, priorizando separação de responsabilidades e manutenibilidade.",
+        "Defini e evoluí a arquitetura do novo aplicativo BTG Investimentos, construído em 2021 com suporte a white-label em runtime para corretoras parceiras do BTG, aplicando o tema visual correspondente ao perfil do usuário após o primeiro login.",
+        "Estruturei o Design System com tokenização de cores e atributos visuais para permitir a aplicação dinâmica de temas, evitando valores fixos nos componentes de interface que comprometessem a identidade visual das diferentes corretoras.",
         "Implementei funcionalidades de push notifications, deep links e analytics, conectando jornadas do aplicativo a serviços externos e mecanismos de mensuração.",
-        "Otimizei scripts e configurações Gradle para reduzir o tempo de build e melhorar o ciclo local de desenvolvimento.",
-        "Integrei um SDK de reconhecimento facial aos fluxos mobile, tratando sua incorporação à arquitetura e às jornadas existentes."
+        "Otimizei scripts e configurações Gradle, incluindo filtros de conteúdo dos repositórios de dependências para restringir buscas aos repositórios pertinentes e reduzir consultas desnecessárias durante a resolução de dependências.",
+        "Integrei um SDK de reconhecimento facial aos fluxos mobile, tratando sua incorporação à arquitetura e às jornadas existentes.",
+        "Desenvolvi integralmente a stack de login e gestão de sessão, do início ao encerramento da sessão do usuário, desacoplando-a do aplicativo de investimentos para reutilização pelo BTG Banking e padronização do comportamento de autenticação entre os aplicativos.",
+        "Implementei a camada de autenticação biométrica e criptografia do login com Android Keystore, considerando as modalidades biométricas disponíveis e as diferenças de capacidade entre dispositivos, incluindo impressão digital e reconhecimento facial.",
+        "Projetei e implementei um mecanismo transversal de verificação de segurança com annotations e interceptors do OkHttp, integrado ao gateway de segurança e ao SDK FaceTec. O mecanismo identificava desafios de autenticação em endpoints selecionados, coordenava a validação facial antes de concluir o fluxo original e, conforme o resultado, repetia a requisição ou propagava erros de segurança mapeados.",
+        "Generalizei o mecanismo de verificação de segurança para reutilização em jornadas sensíveis, incluindo transferências e alterações do PIN de visualização de contas ocultas, restringindo a interceptação especializada às chamadas explicitamente anotadas.",
+        "Desenvolvi plugins Gradle customizados para centralizar e compartilhar convenções e regras de build entre módulos Android Library (AAR), organizados como micro-frontends mobile independentes."
       ],
       "tags": [
         "Android",
@@ -161,7 +167,21 @@
         "Push Notifications",
         "Deep Links",
         "Analytics",
-        "Facial Recognition"
+        "Facial Recognition",
+        "Runtime White-label",
+        "Design System",
+        "Design Tokens",
+        "Android Keystore",
+        "Biometric Authentication",
+        "Authentication",
+        "Session Management",
+        "OkHttp Interceptors",
+        "Annotations",
+        "FaceTec",
+        "Gradle Plugins",
+        "Android Library (AAR)",
+        "Mobile Micro-frontends",
+        "Dependency Resolution"
       ]
     },
     {
@@ -275,7 +295,11 @@
       "Clean Architecture",
       "Server-Driven UI",
       "Modularização",
-      "AAOS UI Patterns"
+      "AAOS UI Patterns",
+      "Runtime White-label",
+      "Design System",
+      "Mobile Micro-frontends",
+      "Shared Authentication and Session Architecture"
     ],
     "tools": [
       "Gradle",
@@ -288,7 +312,11 @@
       "OkHttp",
       "Google Play Console",
       "Android App Bundle",
-      "Appium"
+      "Appium",
+      "Android Keystore",
+      "FaceTec",
+      "Gradle Custom Plugins",
+      "OkHttp Interceptors"
     ],
     "practices": [
       "Unit Testing",
@@ -306,7 +334,14 @@
       "WebSockets",
       "Network Debugging",
       "Secure Storage",
-      "Inter-app Communication"
+      "Inter-app Communication",
+      "Biometric Authentication",
+      "Design Tokens",
+      "Runtime Theming",
+      "Authentication and Session Management",
+      "Annotation-driven Security",
+      "Gradle Dependency Resolution",
+      "Build Optimization"
     ]
   },
   "education": [],

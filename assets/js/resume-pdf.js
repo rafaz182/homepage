@@ -3,7 +3,7 @@ import { DATA_PATHS } from "./config.js";
 /* =========================================================
  *  Resume PDF Export (data/resume.{locale}.json -> pdfmake)
  *  Schema: profile / experience / skills (5 buckets) / languages
- *  - 5 experiências mais recentes
+ *  - Histórico de experiências completo (todas as entradas do JSON)
  *  - Education com fallback hardcoded (IFSP) se JSON vier vazio
  *  - Avatar via Gravatar (graceful fallback se indisponível)
  * ========================================================= */
@@ -366,7 +366,7 @@ export function initResumePdfExport({ ui, locale } = {}) {
   function buildResumeDocDef(cv, avatarDataUrl) {
     const p = cv.profile || {};
     const links = p.links || {};
-    const recentWork = (cv.experience || []).slice(0, 5);
+    const allWork = cv.experience || [];
     const eduSource = (Array.isArray(cv.education) && cv.education.length)
       ? cv.education
       : educationFallback();
@@ -412,8 +412,7 @@ export function initResumePdfExport({ ui, locale } = {}) {
           width: '75%',
           stack: [
             sectionTitle(SECTION_LABELS.experience),
-            { text: PDF_LABELS.notes?.recentExperience || 'Showing 5 most recent · full history at rafaz.dev/carreira', fontSize: 6.5, italics: true, color: MUTED, margin: [0, -2, 0, 4] },
-            ...recentWork.map((j, i) => workBlock(j, i === recentWork.length - 1))
+            ...allWork.map((j, i) => workBlock(j, i === allWork.length - 1))
           ]
         },
         { width: 18, text: '' },

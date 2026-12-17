@@ -112,9 +112,6 @@
       "skills": "Competências",
       "languages": "Idiomas"
     },
-    "notes": {
-      "recentExperience": "Exibindo as 5 experiências mais recentes · histórico completo em rafaz.dev/carreira"
-    },
     "educationFallback": {
       "studyType": "Tecnologia da Informação",
       "institution": "Instituto Federal de Educação, Ciência e Tecnologia de São Paulo",
