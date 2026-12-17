@@ -53,9 +53,11 @@ export function initResumePdfExport({ ui, locale } = {}) {
   btns.forEach(btn => btn.addEventListener('click', async (e) => {
     const b = e.currentTarget;
     const originalText = b.textContent;
+    const restore = (ms = 2000) => setTimeout(() => { b.textContent = originalText; b.disabled = false; }, ms);
+
     if (typeof pdfMake === 'undefined') {
       b.textContent = ui?.actions?.pdfmakeNotLoaded || 'pdfmake not loaded';
-      setTimeout(() => { b.textContent = originalText; }, 2000);
+      restore();
       return;
     }
     try {
@@ -66,16 +68,57 @@ export function initResumePdfExport({ ui, locale } = {}) {
       const docDef = buildResumeDocDef(cv, avatar);
       const suffix = PDF_LABELS.filenameSuffix || 'Resume';
       const filename = `${(cv.profile?.name || 'resume').replace(/\s+/g, '_')}_${suffix}.pdf`;
-      pdfMake.createPdf(docDef).download(filename, () => {
+      const pdf = pdfMake.createPdf(docDef);
+
+      // Em dispositivos touch (iOS/Android) usamos o share sheet nativo:
+      // o download via <a download> não funciona no iOS Safari — ele abre o
+      // PDF como página em vez de oferecer salvar/compartilhar. Com a Web
+      // Share API o usuário recebe o fluxo nativo (Arquivos, Mail, AirDrop…).
+      if (canShareFiles()) {
+        try {
+          const blob = await getPdfBlob(pdf);
+          const file = new File([blob], filename, { type: 'application/pdf' });
+          if (navigator.canShare?.({ files: [file] })) {
+            await navigator.share({ files: [file], title: filename });
+            b.textContent = ui?.actions?.done || 'done ✓';
+            restore();
+            return;
+          }
+        } catch (err) {
+          // Usuário fechou o share sheet: não é erro, só restaura o botão.
+          if (err?.name === 'AbortError') {
+            b.textContent = originalText;
+            b.disabled = false;
+            return;
+          }
+          // Qualquer outra falha (ex.: gesto expirado) cai no download abaixo.
+          console.warn('[resume-pdf] native share failed, falling back to download', err);
+        }
+      }
+
+      pdf.download(filename, () => {
         b.textContent = ui?.actions?.done || 'done ✓';
-        setTimeout(() => { b.textContent = originalText; b.disabled = false; }, 2000);
+        restore();
       });
     } catch (err) {
       console.error('[resume-pdf]', err);
       b.textContent = ui?.actions?.failed || 'failed — check console';
-      setTimeout(() => { b.textContent = originalText; b.disabled = false; }, 2500);
+      restore(2500);
     }
   }));
+
+  // Share sheet nativo apenas em telas touch (mobile/tablet); no desktop o
+  // download direto já funciona e é o comportamento esperado.
+  function canShareFiles() {
+    if (typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) return false;
+    return window.matchMedia?.('(pointer: coarse)')?.matches ?? false;
+  }
+
+  function getPdfBlob(pdf) {
+    return new Promise((resolve, reject) => {
+      try { pdf.getBlob(resolve); } catch (e) { reject(e); }
+    });
+  }
 
   async function fetchCv(currentLocale) {
     const path = DATA_PATHS.cv(currentLocale);
